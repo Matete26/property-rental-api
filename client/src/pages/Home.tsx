@@ -13,6 +13,10 @@ import { Card } from '@/components/ui/card';
 import { ChevronDown, Code2, Database, Shield, Zap, GitBranch, Lock } from 'lucide-react';
 
 export default function Home() {
+  // The userAuth hooks provides authentication state
+  // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
+  let { user, loading, error, isAuthenticated, logout } = useAuth();
+
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
 
   const toggleSection = (id: string) => {
